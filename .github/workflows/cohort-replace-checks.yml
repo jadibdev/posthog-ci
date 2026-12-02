@@ -814,9 +814,7 @@ jobs:
 
             # As the runbook's dev-migrate.sh, which the pre-push preflight needed whenever the branch carries a migration.
             - name: Migrate the dev stack
-              run: |
-                  bin/migrate
-                  python manage.py run_async_migrations --complete-noop-migrations
+              run: bin/migrate
 
             - name: ci:preflight --strict
               run: ./bin/hogli ci:preflight --strict --against origin/master

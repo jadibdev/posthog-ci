@@ -3,7 +3,7 @@
 # from the ref's own lockfile and migrates from scratch.
 #
 # The environment follows PostHog's own backend CI (.depot/workflows/ci-backend.yml): the same service containers
-# through bin/ci-wait-for-docker, Python 3.14.7 with `uv sync --frozen --dev`, the service hostnames in /etc/hosts,
+# through bin/ci-wait-for-docker, Python 3.14.10 with `uv sync --frozen --dev`, the service hostnames in /etc/hosts,
 # sqlx-cli for the persons database, and an out-of-process migrate before `pytest --reuse-db`.
 #
 # The node job follows PostHog's check-openapi-types job (.depot/workflows/ci-backend.yml) and the build and unit-tests
@@ -71,7 +71,7 @@ concurrency:
 
 env:
     SOURCE_REPO: jadibdev/posthog
-    PYTHON_VERSION: 3.14.7
+    PYTHON_VERSION: 3.14.10
     PY_DEPS_SYNC_TIMEOUT: 600s
     # Test-only values, the same as PostHog's backend CI.
     SECRET_KEY: '6b01eee4f945ca25045b5aab440b953461faf08693a9abbf1166dc7c6b9772da' # unsafe - for testing only
